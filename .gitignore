@@ -1,0 +1,10 @@
+/target
+/apps/frontend/dist
+/models/*
+!/models/.gitkeep
+/bin/*
+!/bin/.gitkeep
+*.db
+.env
+/data
+/data

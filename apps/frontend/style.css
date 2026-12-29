@@ -1,0 +1,35 @@
+/* System fonts only: a local-first app should not call a font service. */
+:root { color-scheme: dark; --bg:#14213a; --panel:#1d2d4d; --line:#35486f; --chalk:#eef3fb; --dim:#a9b8d4; --mark:#ffd166; --ok:#7bdcb5; --bad:#ff9b8a; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--chalk); font:16px/1.55 system-ui, sans-serif; }
+header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:center; padding:16px 24px; border-bottom:1px solid var(--line); }
+h1 { margin:0; font:600 1.5rem Georgia, serif; }
+h2 { font:600 1.15rem Georgia, serif; margin:0 0 12px; }
+.mode { border:1px solid var(--ok); color:var(--ok); border-radius:999px; padding:4px 14px; }
+.layout { display:grid; grid-template-columns:200px 1fr; }
+nav { padding:16px; border-right:1px solid var(--line); }
+nav button { display:block; width:100%; text-align:left; margin-bottom:4px; background:none; border:0; }
+nav button[aria-current="page"] { background:var(--mark); color:var(--bg); }
+nav span { display:block; padding:6px 12px; color:var(--dim); opacity:.6; font-size:.85rem; }
+main { padding:24px; max-width:860px; min-width:0; }
+button, select, textarea { font:inherit; color:var(--chalk); background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:8px 12px; }
+button { cursor:pointer; }
+button:disabled { cursor:default; opacity:.45; }
+:focus-visible { outline:2px solid var(--mark); outline-offset:2px; }
+textarea { width:100%; min-height:110px; }
+.row { display:flex; flex-wrap:wrap; gap:12px; margin-top:12px; align-items:center; }
+.answer { white-space:pre-wrap; border-left:3px solid var(--mark); padding:4px 16px; margin-top:20px; }
+.dim { color:var(--dim); font-size:.9rem; }
+.error { color:var(--bad); }
+.meter { display:flex; height:22px; background:var(--panel); border-radius:4px; overflow:hidden; }
+.meter i { display:block; }
+.model { border-top:1px solid var(--line); padding:16px 0; }
+@media (max-width:640px) { .layout { grid-template-columns:1fr; } nav { border-right:0; border-bottom:1px solid var(--line); } nav span { display:none; } }
+input[type=text] { width:100%; font:inherit; color:var(--chalk); background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:10px 12px; }
+h3 { font:600 1.05rem Georgia, serif; margin-top:20px; }
+svg { display:block; margin:12px 0; color:var(--dim); }
+a { color:var(--mark); }
+fieldset { border:1px solid var(--line); border-radius:6px; margin:12px 0; }
+.choice { display:block; padding:4px 0; }
+.ok { color:var(--ok); }
+input[type=password] { font:inherit; color:var(--chalk); background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:8px 12px; }

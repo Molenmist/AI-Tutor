@@ -1,0 +1,10 @@
+[package]
+name = "visual-engine"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+ai-core.workspace = true
+
+[lints]
+workspace = true

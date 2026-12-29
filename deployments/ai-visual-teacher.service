@@ -1,0 +1,13 @@
+# systemd user service: copy to ~/.config/systemd/user/ and adjust the path.
+[Unit]
+Description=AI Visual Teacher
+
+[Service]
+WorkingDirectory=%h/ai-visual-teacher
+ExecStart=%h/ai-visual-teacher/target/release/api
+Restart=on-failure
+MemoryMax=6G
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

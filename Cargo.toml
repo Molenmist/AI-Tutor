@@ -1,0 +1,43 @@
+[workspace]
+resolver = "2"
+members = ["apps/api", "apps/frontend", "crates/*"]
+default-members = ["apps/api", "crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+ai-core = { path = "crates/ai-core" }
+model-manager = { path = "crates/model-manager" }
+rag-engine = { path = "crates/rag-engine" }
+lesson-engine = { path = "crates/lesson-engine" }
+pptx-engine = { path = "crates/pptx-engine" }
+visual-engine = { path = "crates/visual-engine" }
+audio-engine = { path = "crates/audio-engine" }
+assessment-engine = { path = "crates/assessment-engine" }
+storage-engine = { path = "crates/storage-engine" }
+auth-engine = { path = "crates/auth-engine" }
+cag-engine = { path = "crates/cag-engine" }
+utcp-engine = { path = "crates/utcp-engine" }
+async-trait = "0.1"
+axum = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sysinfo = "0.37"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "sync", "time", "net", "signal"] }
+toml = "0.9"
+tower-http = { version = "0.6", features = ["fs"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+lto = "thin"
+
+[profile.dev]
+debug = 0

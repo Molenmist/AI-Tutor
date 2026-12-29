@@ -1,0 +1,9 @@
+[package]
+name = "cag-engine"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

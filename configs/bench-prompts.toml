@@ -1,0 +1,18 @@
+# `expect` is a crude smoke check, not a quality score. Read the answers in the report.
+[[prompt]]
+text = "What is 17 multiplied by 24? Reply with the number."
+expect = "408"
+
+[[prompt]]
+text = "A train travels 150 km in 2.5 hours. What is its speed in km per hour?"
+expect = "60"
+
+[[prompt]]
+text = "Which gas do plants take in during photosynthesis?"
+expect = "carbon dioxide"
+
+[[prompt]]
+text = "Explain to a 12-year-old why the moon has phases, in under 120 words."
+
+[[prompt]]
+text = "Give one everyday analogy for electrical resistance, and say where it breaks down."

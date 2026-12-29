@@ -1,0 +1,12 @@
+[package]
+name = "pptx-engine"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+ai-core.workspace = true
+visual-engine = { path = "../visual-engine" }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,68 @@
+# Paths are relative to the directory you start the API from (the workspace root).
+[settings]
+privacy_mode = "LOCAL_ONLY"
+threads = 4              # set to your physical core count
+reserve_ram_mb = 1500    # left free for the OS and browser
+max_waiting = 4
+timeout_secs = 300
+max_tokens = 512
+lesson_max_tokens = 2000
+lesson_timeout_secs = 900
+llamacpp_server = "bin/llama-server"            # add .exe on Windows
+bitnet_server = "bin/bitnet-llama-server"
+ollama_url = "http://127.0.0.1:11434"
+# Optional search by meaning. Keeps a second small model in memory.
+# embedding_model = "models/your-embedding-model.gguf"
+# semantic_min_similarity = 0.35
+
+[routing]
+simple_question = ["bitnet-2b", "qwen3-4b"]
+everyday_explanation = ["bitnet-2b", "qwen3-4b"]
+complex_reasoning = ["qwen3-4b"]
+lesson_generation = ["qwen3-4b"]
+coding = ["qwen3-4b"]    # no dedicated coding model chosen yet
+
+[[models]]
+id = "bitnet-2b"
+name = "BitNet b1.58 2B4T"
+runtime = "bitnet"
+licence = "MIT"
+tasks = ["simple_question", "everyday_explanation"]
+path = "models/ggml-model-i2_s.gguf"
+context = 2048
+kv_kib_per_token = 75
+overhead_mb = 200
+
+[[models]]
+id = "qwen3-4b"
+name = "Qwen3 4B (Q4_K_M)"
+runtime = "llamacpp"
+licence = "Apache-2.0"
+tasks = ["simple_question", "everyday_explanation", "complex_reasoning", "lesson_generation", "coding"]
+path = "models/Qwen3-4B-Q4_K_M.gguf"
+context = 4096
+kv_kib_per_token = 144
+overhead_mb = 300
+
+# Vision models are listed for planning. Image input is not implemented.
+[[models]]
+id = "gemma4-e2b"
+name = "Gemma 4 E2B (Q4_K_M)"
+runtime = "llamacpp"
+licence = "Apache-2.0"
+tasks = ["image_understanding"]
+path = "models/gemma-4-E2B-it-Q4_K_M.gguf"
+context = 2048
+kv_kib_per_token = 100
+overhead_mb = 1300       # includes roughly 1 GB for the vision projector
+
+[[models]]
+id = "smolvlm2"
+name = "SmolVLM2 2.2B (Q4_K_M)"
+runtime = "llamacpp"
+licence = "Apache-2.0"
+tasks = ["image_understanding"]
+path = "models/SmolVLM2-2.2B-Instruct-Q4_K_M.gguf"
+context = 2048
+kv_kib_per_token = 60
+overhead_mb = 800
